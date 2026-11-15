@@ -60,6 +60,13 @@ def main(argv=None):
                      help='First N V3 calendar anchors (default 12, never cherry-pick dates)')
     pit.add_argument('--output',type=Path,required=True,
                      help='NEW private audit JSON, NO prices and no trading')
+    events=sp.add_parser('pit-membership-events',
+        help='Reconstruct operator-claimed index baseline plus dated ADD/REMOVE notices; never certify PIT')
+    events.add_argument('--pack',type=Path,required=True)
+    events.add_argument('--private-root',type=Path,required=True)
+    events.add_argument('--first-anchors',type=int,default=12)
+    events.add_argument('--output',type=Path,required=True,
+                        help='NEW private audit, not permitted in public repo')
     readiness=sp.add_parser('historical-source-readiness',
         help='R-004 aggregate local PIT/61+31 coverage and rights blockers, NO alpha or price export')
     readiness.add_argument('--bundle',type=Path,required=True,
@@ -335,6 +342,16 @@ def main(argv=None):
               '| draw-only unverified anchors:',report['drawn_complete_unverified_anchors'],
               '| total anchors:',report['pilot_anchors'],
               '| NOT PIT-certified, no prices, no trades')
+    elif args.command=='pit-membership-events':
+        from .research_pit_membership_events import audit_pit_event_chain
+        from .research_pit_multi_market import write_private_pit_audit
+        report=audit_pit_event_chain(args.pack,private_root=args.private_root,
+                                     first_anchors=args.first_anchors)
+        write_private_pit_audit(report,args.output,private_root=args.private_root)
+        print('PIT source event replay:',report['market'],
+              '| dated notices:',report['original_notice_count'],
+              '| anchors:',len(report['anchors']),
+              '| UNVERIFIED membership, NO original prices or trades')
     elif args.command=='historical-source-readiness':
         from .research_historical_source_readiness import (
             audit_historical_source_readiness,write_readiness,
