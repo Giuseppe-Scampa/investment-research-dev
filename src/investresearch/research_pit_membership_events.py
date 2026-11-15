@@ -152,18 +152,21 @@ def audit_pit_event_chain(pack_path: Path, *, private_root: Path,
                 raise ValueError("Future historical notice publication")
             # Apply every original notice atomically to a cloned roster.
             changed = dict(members)
-            for row in changes:
+            # Original change notices may list additions before removals.
+            # Apply removals first so row ordering cannot manufacture a
+            # history failure or produce a different as-of membership.
+            for row in (x for x in changes if x["action"] == "REMOVE"):
                 key = row["security_key"]
-                if row["action"] == "ADD":
-                    if key in changed or any(x["isin"] == row["isin"]
-                                              for x in changed.values()):
-                        raise ValueError("Issuer/ISIN already present in historical baseline")
-                    changed[key] = {k:row[k] for k in FIELDS}
-                else:
-                    old = changed.get(key)
-                    if old is None or old["isin"] != row["isin"] or old["venue"] != row["venue"]:
-                        raise ValueError("Unmatched historical index removal")
-                    del changed[key]
+                old = changed.get(key)
+                if old is None or any(old[field] != row[field] for field in FIELDS):
+                    raise ValueError("Unmatched or conflicting historical index removal")
+                del changed[key]
+            for row in (x for x in changes if x["action"] == "ADD"):
+                key = row["security_key"]
+                if key in changed or any(x["isin"] == row["isin"]
+                                          for x in changed.values()):
+                    raise ValueError("Issuer/ISIN already present in historical baseline")
+                changed[key] = {k:row[k] for k in FIELDS}
             members = changed
             rights_ok &= source["usage_rights"] == "OPERATOR_REVIEWED_PERSONAL_NONCOMMERCIAL"
             cursor += 1
