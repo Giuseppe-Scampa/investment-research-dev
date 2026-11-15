@@ -38,7 +38,7 @@ def _read_json_strict(raw: bytes):
         return d
     try:
         return json.loads(raw, object_pairs_hook=unique)
-    except (UnicodeError, ValueError) as exc:
+    except (UnicodeError, json.JSONDecodeError) as exc:
         raise ValueError("Invalid event-chain JSON") from exc
 
 
