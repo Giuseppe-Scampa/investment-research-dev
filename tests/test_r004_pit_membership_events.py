@@ -192,3 +192,26 @@ def test_cli_writes_private_only_and_never_overwrites(tmp_path,capsys):
         main(["pit-membership-events","--pack",str(file),
               "--private-root",str(private),
               "--first-anchors","4","--output",str(output)])
+
+
+def test_event_row_order_does_not_change_index_membership(tmp_path):
+    private, file, pack = sample(tmp_path)
+    original = evaluate(private, file)["anchors"][2]["roster_sha256"]
+    csvfile = private/"DAX_UPDATE_FICTIONAL_CSV.csv"
+    rows = csvfile.read_text().splitlines()
+    # First row is the original strict schema, followed by REMOVE and ADD.
+    csvfile.write_text("\n".join([rows[0], rows[2], rows[1]]) + "\n")
+    pack["events"][0]["transcription_sha256"] = hashlib.sha256(csvfile.read_bytes()).hexdigest()
+    file.write_text(json.dumps(pack))
+    changed = evaluate(private, file)["anchors"][2]["roster_sha256"]
+    assert changed == original
+
+
+def test_conflicting_sector_in_removal_cannot_silently_delete_original(tmp_path):
+    private, file, pack = sample(tmp_path)
+    csvfile = private/"DAX_UPDATE_FICTIONAL_CSV.csv"
+    csvfile.write_text(csvfile.read_text().replace("FICT_SECTOR0", "FICT_WRONG", 1))
+    pack["events"][0]["transcription_sha256"] = hashlib.sha256(csvfile.read_bytes()).hexdigest()
+    file.write_text(json.dumps(pack))
+    with pytest.raises(ValueError, match="conflicting"):
+        evaluate(private, file)
