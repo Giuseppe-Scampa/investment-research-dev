@@ -1,6 +1,6 @@
 {
   "schema_version": "P0_OFFICIAL_MEMBERSHIP_SOURCE_CANDIDATE_CATALOG_V1",
-  "as_of_research_date": "2026-11-14",
+  "as_of_research_date": "2026-11-20",
   "not_a_price_feed": true,
   "no_original_source_bytes_in_git": true,
   "university_or_community_lists_are_not_2021_source_attestations": true,
@@ -33,7 +33,18 @@
       "rights_for_intended_use": "UNVERIFIED",
       "security_identity_complete": false,
       "membership_certificate": false,
-      "blocking_note": "For July 1 2021 use June 30 evidence only if fully reviewed; July 30 report is future for that date; basket publication dates/rights and stable identifiers still missing"
+      "blocking_note": "For July 1 2021 use June 30 evidence only if fully reviewed; July 30 report is future for that date; basket publication dates/rights and stable identifiers still missing; FTSE Russell replied that services are not offered to private investors (private correspondence not stored); website conditions prohibit automated/semi-automated download and public disclaimer permits only occasional personal downloads with temporary local storage, not systematic archival; offline reprocessing rights of a bulk assembled index membership set are NOT established",
+      "private_investor_historical_dataset_access": "NOT_OFFERED_BY_FTSE_RUSSELL",
+      "private_investor_eligibility_evidence": "USER_SUPPLIED_DIRECT_PROVIDER_REPLY_RECORDED_2026-11-20; PRIVATE_MESSAGE_NOT_STORED_IN_PUBLIC_REPO",
+      "official_archive_publication_rights_status": "NOT_AUTHORIZED_AS_AUTOMATED_HISTORICAL_INGESTION",
+      "website_terms_review_date": "2026-11-20",
+      "website_terms_general": "https://www.borsaitaliana.it/varie/privacy/condizioni.htm",
+      "website_terms_disclaimer": "https://www.borsaitaliana.it/varie/disclaimer/disclaimer.en.htm",
+      "website_terms_automatic_download": "PROHIBITED_FOR_RELEVANT_REGISTERED_SERVICES",
+      "website_disclaimer_download": "OCCASIONAL_PERSONAL_ONLY_NO_SYSTEMATIC_OR_MASS_DOWNLOAD",
+      "website_disclaimer_local_storage": "TEMPORARY_PERSONAL_DISK_ONLY_NOT_NETWORK_STORAGE",
+      "automated_original_archive_import_permitted": false,
+      "vendor_data_service_eligible_for_private_investor": false
     },
     {
       "market": "FRANCE",
