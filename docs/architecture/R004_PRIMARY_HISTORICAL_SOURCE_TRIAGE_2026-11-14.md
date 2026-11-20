@@ -35,3 +35,18 @@ For **each geography**:
 - pass B `historical-source-readiness` and A's independent exact byte-level cohort replay.
 
 **No V4 retrospective inference and no real capital allocation** are approved by source discovery alone.
+
+
+## Provider eligibility and website-rights update — 20 Nov 2026
+
+The researcher received a direct FTSE Russell client-service response to a personal, non-commercial request for historical 2021–2026 FTSE MIB membership, ISINs, inclusion/exclusion dates, delistings and potential prices/CA. **The response says FTSE Russell does not offer its services to private investors.** Therefore the direct FTSE Russell membership-data channel is `NOT_OFFERED_FOR_PRIVATE_INVESTOR`. The response is not a detailed licence opinion on public Borsa Italiana statistical publications. The private correspondence, contact name, sender address and ticket number are intentionally **not stored** in this public repository.
+
+Independently reviewed public-site restrictions:
+
+- [Borsa Italiana registered-services general conditions](https://www.borsaitaliana.it/varie/privacy/condizioni.htm), section C(g), permit personal research/study/consultation/calculation, but section C(i) prohibits use of automatic or semiautomatic software to download any part of site content, and C(h) restricts reproduction or retention of service data.
+- [Borsa Italiana website disclaimer](https://www.borsaitaliana.it/varie/disclaimer/disclaimer.en.htm): occasional download is personal-use only and temporary on local disk, **not network-connected storage**; systematic or mass downloading and reuse are restricted. These pages do **not** confer permission to create a persistently stored automated historical membership database.
+- [Capitalizzazione FTSE MIB – Giugno 2021](https://www.borsaitaliana.it/borsaitaliana/statistiche/statistiche-storiche/capitalizzazioni/capitalizzazioni.htm) remains a candidate for **manual, occasional, personal examination**, only within the applicable conditions. The actual original document and ISIN lineage are not accepted as a licensed research feed.
+
+**Revised engineering gate for Italy:** zero automated downloads from Borsa Italiana, zero server-side caches of protected reports, no extraction of full original data tables into the public repository or CI; keep only links, high-level index changes and a source-rights inventory unless specific permission or an alternative authorized source is obtained. Existing B local offline importer still requires operator-reviewed usage rights; it must not equate public file visibility with a licence. The source availability, PIT/identity and historic price gates remain closed.
+
+No V3/V4 result, forecast or investment readiness is promoted by this vendor reply.
